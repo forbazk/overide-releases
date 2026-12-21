@@ -12,7 +12,7 @@ Deux façons, au choix.
 
 1. Télécharge `Overide-Setup-x.y.z.exe` dans la [dernière version](https://github.com/forbazk/overide-releases/releases/latest).
 2. Lance-le. Windows affiche « Windows a protégé votre ordinateur », parce que l'installateur n'est pas encore signé : clique sur **Informations complémentaires**, puis sur **Exécuter quand même**.
-3. Au premier lancement, colle ta clé de test.
+3. Au premier lancement, colle la clé reçue (garde Internet branché cette première fois). Elle se lie à ton PC toute seule et n'ouvrira qu'ici.
 
 Il faut Windows 10 ou 11, en 64 bits. Ensuite Overide se met à jour tout seul.
 
@@ -43,7 +43,7 @@ Règles :
 
 4. Blender, seulement si je fais de la 3D : demande-le-moi. Overide montre en direct les modèles 3D sur lesquels mes agents travaillent, et il lui faut Blender pour les fichiers .blend. Regarde s'il est déjà dans `C:\Program Files\Blender Foundation\`. Sinon, propose `winget install --id BlenderFoundation.Blender -e`, ou le site officiel https://www.blender.org/download/.
 
-5. Premier lancement. Ouvre Overide (raccourci « Overide » du bureau). Je colle ma clé de test dans l'écran qui s'affiche. Ensuite, aide-moi à le régler :
+5. Premier lancement. Ouvre Overide (raccourci « Overide » du bureau). Je colle moi-même la clé de test qu'on m'a donnée (avec Internet la première fois) : elle se lie à ce PC toute seule. Ne me demande pas ma clé. Ensuite, aide-moi à le régler :
    - demande-moi dans quel dossier je range mes projets, et dis-moi de l'ajouter dans Réglages → Dossiers surveillés : chacun de ses sous-dossiers devient un projet ;
    - si j'ai des skills Claude Code (dossier `%USERPROFILE%\.claude\skills`), ils apparaissent tout seuls dans la liste Skills ;
    - explique-moi la différence : « Lancer en terminal » utilise mon abonnement Claude ; la « vue claire » demande ma propre clé d'API Anthropic (Réglages), facturée à l'usage. Elle est facultative.
@@ -58,7 +58,7 @@ Pour finir, fais-moi un résumé court : ce qui est installé (avec les versions
 - **Claude Code**, installé et connecté à ton propre compte Claude : [guide d'installation](https://code.claude.com/docs/en/setup).
 - **Ta clé de test**, donnée par la personne qui t'invite.
 
-La clé de test ouvre seulement Overide. Elle ne donne accès à aucun compte : tes agents tournent sur ton PC, avec ton compte Claude.
+La clé de test ouvre seulement Overide, et seulement sur ton PC : elle s'y lie à la première ouverture. Elle ne donne accès à aucun compte : tes agents tournent sur ton PC, avec ton compte Claude. Tu changes de PC ? Demande à la personne qui t'a invité de réinitialiser ta clé.
 
 ## Terminal et vue claire
 
