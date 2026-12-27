@@ -1,8 +1,9 @@
 {
   "v": 1,
-  "issuedAt": 1798392108504,
+  "issuedAt": 1798396206630,
   "revoked": [
+    "1b3e7280a8",
     "351881feaf"
   ],
-  "signature": "Om2mVPGcea1qWOrMe1w9mEr3aJi8_6ejY-SV-2uW8O4EmHXJSGs9iNRSI0m_-ODHaLcYKJsQZzAUjeRCNYlqDw"
+  "signature": "6xa3FMmPHDYxAA6ymJjyNgbknkiDzyPWa8u6DLwhYoHMx491v0-E8W0jFSS56PIeeY1VHvGo6pKVJQrQdpmlCw"
 }
