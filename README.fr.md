@@ -1,5 +1,7 @@
 # Overide
 
+[English](README.md) · **Français**
+
 Un poste de pilotage pour tes agents de code. Overide lance Claude Code dans tes projets, range tes agents par équipes qui apprennent de leurs erreurs, et te montre d'un coup d'œil qui travaille et qui t'attend.
 
 Overide est en **test privé** : il s'ouvre avec une clé de test.
