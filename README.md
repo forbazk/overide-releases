@@ -1,84 +1,88 @@
 # Overide
 
-Un poste de pilotage pour tes agents de code. Overide lance Claude Code dans tes projets, range tes agents par équipes qui apprennent de leurs erreurs, et te montre d'un coup d'œil qui travaille et qui t'attend.
+**English** · [Français](README.fr.md)
 
-Overide est en **test privé** : il s'ouvre avec une clé de test.
+A control room for your coding agents. Overide runs Claude Code in your projects, groups your agents into teams that learn from their mistakes, and shows you at a glance who is working and who is waiting for you.
 
-## Installer
+The app speaks English, French, Spanish, Italian, Russian, German and Portuguese.
 
-Deux façons, au choix.
+Overide is in **private testing**: it opens with a test key.
 
-### À la main
+## Install
 
-1. Télécharge `Overide-Setup-x.y.z.exe` dans la [dernière version](https://github.com/forbazk/overide-releases/releases/latest).
-2. Lance-le. Windows affiche « Windows a protégé votre ordinateur », parce que l'installateur n'est pas encore signé : clique sur **Informations complémentaires**, puis sur **Exécuter quand même**.
-3. Au premier lancement, colle la clé reçue (garde Internet branché cette première fois). Elle se lie à ton PC toute seule et n'ouvrira qu'ici.
+Two ways, your choice.
 
-Il faut Windows 10 ou 11, en 64 bits. Ensuite Overide se met à jour tout seul.
+### By hand
 
-### Avec Claude
+1. Download `Overide-Setup-x.y.z.exe` from the [latest version](https://github.com/forbazk/overide-releases/releases/latest).
+2. Run it. Windows shows “Windows protected your PC”, because the installer is not signed yet: click **More info**, then **Run anyway**.
+3. At first start, paste the key you received (stay connected to the internet this first time). It binds to your PC by itself and will only open here.
 
-Copie le prompt ci-dessous et donne-le à Claude : de préférence à Claude Code, qui fera les étapes lui-même ; sinon à Claude sur claude.ai, qui te guidera pas à pas. Il vérifie ton PC, installe Claude Code s'il manque, télécharge Overide et contrôle son empreinte, propose Blender si tu fais de la 3D, puis t'aide à faire tes premiers réglages. Il te demande ton accord avant chaque installation, et ta clé de test reste à toi : tu la colles toi-même dans Overide.
+You need 64-bit Windows 10 or 11. After that, Overide updates itself.
+
+### With Claude
+
+Copy the prompt below and give it to Claude: preferably to Claude Code, which will do the steps itself; otherwise to Claude on claude.ai, which will guide you step by step. It checks your PC, installs Claude Code if it is missing, downloads Overide and verifies its checksum, offers Blender if you do 3D, then helps you with your first settings. It asks for your approval before each installation, and your test key stays yours: you paste it into Overide yourself.
 
 ````text
-Aide-moi à installer Overide sur mon PC Windows, de A à Z. Overide est un poste de pilotage pour agents de code : il lance Claude Code dans mes projets, range mes agents par équipes qui apprennent, et me montre qui travaille et qui m'attend. Il est en test privé : j'ai reçu une clé de test, que je collerai moi-même dans Overide. Ne me la demande pas.
+Help me install Overide on my Windows PC, from start to finish. Overide is a control room for coding agents: it runs Claude Code in my projects, groups my agents into teams that learn, and shows me who is working and who is waiting for me. It is in private testing: I received a test key, which I will paste into Overide myself. Do not ask me for it.
 
-Si tu peux lancer des commandes sur mon PC (tu es Claude Code), fais les étapes toi-même. Sinon, guide-moi pas à pas : une étape à la fois, la commande exacte à copier dans PowerShell, puis attends que je te dise ce qu'elle a affiché.
+If you can run commands on my PC (you are Claude Code), do the steps yourself. Otherwise, guide me step by step: one step at a time, the exact command to copy into PowerShell, then wait for me to tell you what it printed.
 
-Règles :
-- Avant chaque installation, dis en une phrase ce que tu vas installer et pourquoi, et attends mon accord.
-- Utilise seulement les sources officielles données ici. Ne désactive ni l'antivirus ni SmartScreen.
-- Ne lis jamais mes mots de passe, jetons ou fichiers de connexion, et ne me les demande pas : je fais mes connexions moi-même.
-- Ne modifie rien d'autre sur mon PC.
+Rules:
+- Before each installation, say in one sentence what you are about to install and why, and wait for my approval.
+- Only use the official sources given here. Do not disable the antivirus or SmartScreen.
+- Never read my passwords, tokens or login files, and do not ask me for them: I sign in myself.
+- Do not change anything else on my PC.
 
-1. Mon PC. Vérifie que j'ai Windows 10 ou 11 en 64 bits (`[Environment]::Is64BitOperatingSystem` et `[Environment]::OSVersion`). Sinon, arrête-toi et dis-le-moi.
+1. My PC. Check that I have 64-bit Windows 10 or 11 (`[Environment]::Is64BitOperatingSystem` and `[Environment]::OSVersion`). If not, stop and tell me.
 
-2. Claude Code. Regarde s'il est installé (`claude --version`). S'il manque, installe-le en suivant le guide officiel pour Windows : https://code.claude.com/docs/en/setup. Ensuite je lance `claude` une fois dans un terminal pour me connecter avec MON compte Claude ; attends que je confirme. Overide utilise toujours mon compte à moi, jamais celui de quelqu'un d'autre.
+2. Claude Code. See whether it is installed (`claude --version`). If it is missing, install it by following the official guide for Windows: https://code.claude.com/docs/en/setup. Then I run `claude` once in a terminal to sign in with MY Claude account; wait for me to confirm. Overide always uses my own account, never someone else's.
 
-3. Overide. Prends la dernière version publiée :
-   - lis https://api.github.com/repos/forbazk/overide-releases/releases/latest et repère les fichiers `Overide-Setup-<version>.exe` et `latest.yml` ;
-   - télécharge l'installateur dans mon dossier Téléchargements ;
-   - vérifie qu'il est intact : `latest.yml` donne son empreinte `sha512` en base64. Calcule celle du fichier avec `[Convert]::ToBase64String([Security.Cryptography.SHA512]::Create().ComputeHash([IO.File]::ReadAllBytes("<chemin de l'installateur>")))` et compare. Si elles diffèrent, supprime le fichier et arrête-toi ;
-   - lance l'installateur. Il s'installe pour moi seul, sans droits administrateur, dans `%LOCALAPPDATA%\Programs\Overide`, avec un raccourci sur le bureau. Il n'est pas encore signé : si Windows affiche « Windows a protégé votre ordinateur », je clique moi-même sur « Informations complémentaires » puis « Exécuter quand même ». Lancé avec `/S`, il s'installe sans fenêtre.
+3. Overide. Take the latest published version:
+   - read https://api.github.com/repos/forbazk/overide-releases/releases/latest and find the files `Overide-Setup-<version>.exe` and `latest.yml`;
+   - download the installer into my Downloads folder;
+   - check that it is intact: `latest.yml` gives its `sha512` checksum in base64. Compute the file's one with `[Convert]::ToBase64String([Security.Cryptography.SHA512]::Create().ComputeHash([IO.File]::ReadAllBytes("<path of the installer>")))` and compare. If they differ, delete the file and stop;
+   - run the installer. It installs for me only, without administrator rights, in `%LOCALAPPDATA%\Programs\Overide`, with a desktop shortcut. It is not signed yet: if Windows shows “Windows protected your PC”, I click “More info” then “Run anyway” myself. Started with `/S`, it installs without a window.
 
-4. Blender, seulement si je fais de la 3D : demande-le-moi. Overide montre en direct les modèles 3D sur lesquels mes agents travaillent, et il lui faut Blender pour les fichiers .blend. Regarde s'il est déjà dans `C:\Program Files\Blender Foundation\`. Sinon, propose `winget install --id BlenderFoundation.Blender -e`, ou le site officiel https://www.blender.org/download/.
+4. Blender, only if I do 3D: ask me. Overide shows live the 3D models my agents work on, and it needs Blender for .blend files. See whether it is already in `C:\Program Files\Blender Foundation\`. If not, offer `winget install --id BlenderFoundation.Blender -e`, or the official site https://www.blender.org/download/.
 
-5. Premier lancement. Ouvre Overide (raccourci « Overide » du bureau). Je colle moi-même la clé de test qu'on m'a donnée (avec Internet la première fois) : elle se lie à ce PC toute seule. Ne me demande pas ma clé. Ensuite, aide-moi à le régler :
-   - demande-moi dans quel dossier je range mes projets, et dis-moi de l'ajouter dans Réglages → Dossiers surveillés : chacun de ses sous-dossiers devient un projet ;
-   - si j'ai des skills Claude Code (dossier `%USERPROFILE%\.claude\skills`), ils apparaissent tout seuls dans la liste Skills ;
-   - explique-moi la différence : « Lancer en terminal » utilise mon abonnement Claude ; la « vue claire » demande ma propre clé d'API Anthropic (Réglages), facturée à l'usage. Elle est facultative.
+5. First start. Open Overide (the “Overide” desktop shortcut). I pick my language on the key screen if I want another one than English, then I paste the test key I was given myself (with the internet the first time): it binds to this PC by itself. Do not ask me for my key. Then help me set it up:
+   - ask me which folder I keep my projects in, and tell me to add it in Settings → Watched folders: each of its subfolders becomes a project;
+   - if I have Claude Code skills (folder `%USERPROFILE%\.claude\skills`), they appear by themselves in the Skills list;
+   - explain the difference to me: “Start in terminal” uses my Claude subscription; the “chat view” needs my own Anthropic API key (Settings), billed by usage. It is optional.
 
-6. Vérification. J'ouvre un projet dans Overide et je clique « Lancer en terminal » : Claude Code doit démarrer dans ce projet. Attends que je te confirme.
+6. Check. I open a project in Overide and click “Start in terminal”: Claude Code must start in that project. Wait for me to confirm.
 
-Pour finir, fais-moi un résumé court : ce qui est installé (avec les versions), ce qu'il me reste à faire, et où retrouver Overide. Si une étape bloque, dis-moi exactement laquelle, avec le message d'erreur, pour que je l'envoie à la personne qui m'a invité, avec la version d'Overide affichée en bas à gauche de sa fenêtre.
+To finish, give me a short summary: what is installed (with versions), what is left for me to do, and where to find Overide. If a step gets stuck, tell me exactly which one, with the error message, so I can send it to the person who invited me, with the Overide version shown at the bottom left of its window.
 ````
 
-## Ce qu'il te faut
+## What you need
 
-- **Claude Code**, installé et connecté à ton propre compte Claude : [guide d'installation](https://code.claude.com/docs/en/setup).
-- **Ta clé de test**, donnée par la personne qui t'invite.
+- **Claude Code**, installed and signed in to your own Claude account: [installation guide](https://code.claude.com/docs/en/setup).
+- **Your test key**, given by the person who invites you.
 
-La clé de test ouvre seulement Overide, et seulement sur ton PC : elle s'y lie à la première ouverture. Elle ne donne accès à aucun compte : tes agents tournent sur ton PC, avec ton compte Claude. Tu changes de PC ? Demande à la personne qui t'a invité de réinitialiser ta clé.
+The test key only opens Overide, and only on your PC: it binds to it the first time. It gives access to no account: your agents run on your PC, with your Claude account. Changing PC? Ask the person who invited you to reset your key.
 
-## Terminal et vue claire
+## Terminal and chat view
 
-- **Terminal** : Claude Code tel quel, avec ton abonnement Claude. C'est le mode à utiliser par défaut.
-- **Vue claire** : la conversation mise en forme, les accords dans Overide. Elle est faite avec le Claude Agent SDK, et les règles d'Anthropic lui demandent une clé d'API : ajoute la tienne dans **Réglages**. Elle est facturée à l'usage sur ton compte [Claude Console](https://platform.claude.com/settings/keys), et chiffrée par Windows sur ton PC.
+- **Terminal**: Claude Code as it is, with your Claude subscription. This is the mode to use by default.
+- **Chat view**: the conversation nicely laid out, with approvals inside Overide. It is built with the Claude Agent SDK, and Anthropic's rules require an API key for it: add yours in **Settings**. It is billed by usage on your [Claude Console](https://platform.claude.com/settings/keys) account, and encrypted by Windows on your PC.
 
-## Ce qu'Overide envoie
+## What Overide sends
 
-Rien sur toi. Overide contacte seulement GitHub, pour chercher ses mises à jour et vérifier que ta clé de test est toujours valable. Tes agents parlent à Anthropic avec ton compte, comme quand tu lances Claude Code toi-même.
+Nothing about you. Overide only contacts GitHub, to look for updates and check that your test key is still valid. Your agents talk to Anthropic with your account, just like when you run Claude Code yourself.
 
-Tes réglages et l'expérience de tes équipes restent dans `%APPDATA%\Overide`.
+Your settings and your teams' experience stay in `%APPDATA%\Overide`.
 
-## Désinstaller
+## Uninstall
 
-Paramètres Windows, Applications, Overide, Désinstaller. Le dossier `%APPDATA%\Overide` reste : supprime-le si tu ne veux rien garder.
+Windows Settings, Apps, Overide, Uninstall. The `%APPDATA%\Overide` folder stays: delete it if you do not want to keep anything.
 
-## Un souci
+## A problem
 
-Préviens la personne qui t'a donné ta clé, avec la version affichée en bas à gauche d'Overide.
+Tell the person who gave you your key, with the version shown at the bottom left of Overide.
 
 ---
 
-Overide est un logiciel indépendant. Il n'est ni édité ni soutenu par Anthropic. Claude et Claude Code sont des marques d'Anthropic.
+Overide is independent software. It is neither published nor endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.
